@@ -40,6 +40,11 @@ else
     mkdir -p "$target/$(dirname "$f")"
     cp "$here/$f" "$target/$f"
   done
+  # the optional VS Code setup (not part of the Universe package) goes into the template
+  if [ -d "$here/editor/vscode" ]; then
+    mkdir -p "$target/template/.vscode"
+    cp "$here/editor/vscode/"* "$target/template/.vscode/"
+  fi
   # documents created with `typst init @local/kaodiss:...` import the local copy
   find "$target/template" -name '*.typ' | while read -r f; do
     sed "s|@preview/kaodiss:|@local/kaodiss:|g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
